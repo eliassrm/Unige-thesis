@@ -35,5 +35,9 @@ after_bad = np.r_[False, ~valid[:-1]]
 seg_id = np.cumsum(new_pass | after_bad)
 print('passes:', df['seq_index'].nunique(), '| segments:', seg_id.max())
 
-
+# --- E. Beam numbering check ---
+ok = valid
+print('beams numbered 1-64:', (P[ok].argmax(1) + 1 == df.loc[ok, 'unit1_beam']).mean())
+print('beams numbered 0-63:', (P[ok].argmax(1) == df.loc[ok, 'unit1_beam']).mean())
+print('samples per pass:\n', df.groupby('seq_index').size().describe())
 
