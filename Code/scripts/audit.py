@@ -15,3 +15,16 @@ print('shape:', P.shape)
 # --- B. Is the row order right? ---
 print('rows in DeepSense index order:', df['index'].is_monotonic_increasing)
 print(df['time_stamp'].head(3).tolist())
+
+# --- C. Mark and save rows with missing beams ---
+valid = ~np.isnan(P).any(axis=1)
+bad_rows = np.where(~valid)[0]
+excl = pd.DataFrame({
+    'row': bad_rows,
+    'index': df.loc[bad_rows, 'index'].values,
+    'seq_index': df.loc[bad_rows, 'seq_index'].values,
+    'n_missing': np.isnan(P[bad_rows]).sum(axis=1),
+    'reason': 'missing beam reading (NaN)',
+})
+excl.to_csv(out_dir / 'excluded_rows.csv', index=False)
+print(len(excl), 'rows excluded of', len(P))
