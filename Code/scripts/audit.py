@@ -28,3 +28,12 @@ excl = pd.DataFrame({
 })
 excl.to_csv(out_dir / 'excluded_rows.csv', index=False)
 print(len(excl), 'rows excluded of', len(P))
+
+# --- D. Segments: where rates of change must restart ---
+new_pass = df['seq_index'].ne(df['seq_index'].shift()).to_numpy()
+after_bad = np.r_[False, ~valid[:-1]]
+seg_id = np.cumsum(new_pass | after_bad)
+print('passes:', df['seq_index'].nunique(), '| segments:', seg_id.max())
+
+
+
