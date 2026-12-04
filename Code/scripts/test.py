@@ -8,6 +8,8 @@ data_dir = project_root / 'Data' / 'scenario-32'
 
 df = pd.read_csv(data_dir / 'scenario32_dev.csv')
 
+print(df['time_stamp'].iloc[0], '→', df['time_stamp'].iloc[-1])
+
 print(df.columns)
 
 P = np.stack([np.loadtxt(data_dir / f) for f in df['unit1_pwr_60ghz']])
@@ -21,5 +23,7 @@ print('rows with NaN:', len(rows), rows)
 print('NaNs per bad row:', bad[rows].sum(1))
 print('beams affected:', np.unique(np.where(bad)[1]))
 print('passes affected:', df.loc[rows, 'seq_index'].unique())
-print(P[2585])
+# print(P[2585])
+
+
 
