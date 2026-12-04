@@ -129,3 +129,8 @@ and the DeepSense 6G dataset:
   year    = {2023}
 }
 ```
+
+## License
+
+The original source code in `Code/` is licensed under the GNU General Public License, version 3. See [`LICENSE`](LICENSE).
+The DeepSense 6G dataset and other third-party materials remain under their respective terms.
