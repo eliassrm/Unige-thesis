@@ -31,6 +31,10 @@ _Last updated: 3 Dec 2026_
 - `time_stamp` is **UTC time of day**, format `hh:mm:ss-ffffff` (microseconds)
 - Parse with `pd.to_datetime(..., format='%H:%M:%S-%f')`
 - No date → a session crossing midnight UTC gives a negative dt. Check for it.
+- Session: 01:22:30 → 01:51:17 UTC (~29 min, 18:22–18:51 Arizona); no midnight crossing
+- All 15 passes are from this one session → passes are not independent days;
+  scenario 33 is the real generalization test
+- ~5 min of recorded samples within ~29 min → ~1.5 min between passes
 
 ## Missing values
 - 21 of 3,235 samples (0.65%) have NaN beam readings
